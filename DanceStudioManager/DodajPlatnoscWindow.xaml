@@ -1,0 +1,62 @@
+<Window x:Class="DanceStudioManager.DodajPlatnoscWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodaj płatność"
+        Height="430"
+        Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#FFF9FA">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Dane płatności"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#4A1025"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="Tancerz:" Margin="0,0,0,5"/>
+            <ComboBox x:Name="TancerzComboBox"
+                      Height="35"
+                      DisplayMemberPath="PelneImie"
+                      SelectedValuePath="Id"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+            <TextBlock Text="Miesiąc:" Margin="0,0,0,5"/>
+            <TextBox x:Name="MiesiacTextBox"
+                     Height="35"
+                     Padding="8"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+            <TextBlock Text="Kwota (zł):" Margin="0,0,0,5"/>
+            <TextBox x:Name="KwotaTextBox"
+                     Height="35"
+                     Padding="8"/>
+        </StackPanel>
+
+        <CheckBox x:Name="CzyOplaconoCheckBox"
+                  Grid.Row="4"
+                  Content="Płatność została opłacona"
+                  Margin="0,0,0,20"/>
+
+        <Button Grid.Row="5"
+                Content="Zapisz"
+                Height="40"
+                Background="#4A1025"
+                Foreground="White"
+                BorderThickness="0"
+                Click="Zapisz_Click"/>
+    </Grid>
+</Window>

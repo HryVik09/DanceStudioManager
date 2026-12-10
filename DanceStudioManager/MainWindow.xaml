@@ -5,8 +5,706 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DanceStudioManager"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="DanceStudio Manager" Height="700" Width="1100" MinHeight="600" MinWidth="900" WindowStartupLocation="CenterScreen" Background="#FFF9FA">
     <Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="230"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
 
+		<Border Grid.Column="0" Background="#4A1025">
+			<StackPanel Margin="20">
+
+				<TextBlock Text="DANCE STUDIO"
+                           Foreground="White"
+                           FontSize="21"
+                           FontWeight="Bold"
+                           Margin="0,20,0,5"/>
+
+				<TextBlock Text="MANAGER"
+                           Foreground="#E8B9C7"
+                           FontSize="13"
+                           Margin="0,0,0,40"/>
+
+				<Button Content="Strona główna" Margin="0,5"
+						Padding="12" Background="#70243D"
+						Foreground="White" BorderThickness="0"
+						Click="StronaGlowna_Click"/>
+
+				<Button Content="Tancerze" Margin="0,5"
+						Padding="12" Background="Transparent"
+						Foreground="White" BorderThickness="0"
+						Click="Tancerze_Click"/>
+
+				<Button Content="Grupy taneczne" Margin="0,5"
+						Padding="12" Background="Transparent"
+						Foreground="White" BorderThickness="0"
+						Click="Grupy_Click"/>
+
+				<Button Content="Grafik zajęć" Margin="0,5"
+						Padding="12" Background="Transparent"
+						Foreground="White" BorderThickness="0"
+						Click="Grafik_Click"/>
+
+				<Button Content="Obecności" Margin="0,5"
+						Padding="12" Background="Transparent"
+						Foreground="White" BorderThickness="0"
+						Click="Obecnosci_Click"/>
+
+				<Button Content="Płatności" Margin="0,5"
+						Padding="12" Background="Transparent"
+						Foreground="White" BorderThickness="0"
+						Click="Platnosci_Click"/>
+
+			</StackPanel>
+		</Border>
+
+		<Grid Grid.Column="1" Margin="30">
+			<Grid x:Name="StronaGlowna">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <TextBlock Text="Witaj w DanceStudio Manager!"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#4A1025"
+                           Margin="0,10,0,5"/>
+
+                        <TextBlock Text="Zarządzaj swoją szkołą tańca w jednym miejscu."
+                           FontSize="15"
+                           Foreground="#806B72"
+                           Margin="0,0,0,25"/>
+
+                        <!-- STATYSTYKI -->
+                        <UniformGrid Columns="3" Margin="0,0,0,25">
+
+                            <Border Background="White"
+                            CornerRadius="12"
+                            Padding="20"
+                            Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="Tancerze"
+                                       Foreground="#806B72"
+                                       FontSize="14"/>
+									<TextBlock x:Name="LiczbaTancerzyTextBlock"
+                                       Text="0"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="#4A1025"
+                                       Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                            CornerRadius="12"
+                            Padding="20"
+                            Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="Grupy taneczne"
+                                       Foreground="#806B72"
+                                       FontSize="14"/>
+									<TextBlock x:Name="LiczbaGrupTextBlock"
+                                       Text="0"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="#4A1025"
+                                       Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                            CornerRadius="12"
+                            Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Zajęcia"
+                                       Foreground="#806B72"
+                                       FontSize="14"/>
+									<TextBlock x:Name="LiczbaZajecTextBlock"
+                                       Text="0"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="#4A1025"
+                                       Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+							<Border Background="White"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,10,12,0">
+								<StackPanel>
+									<TextBlock Text="Opłacone płatności"
+											   Foreground="#806B72"
+											   FontSize="14"/>
+									<TextBlock x:Name="LiczbaOplaconychTextBlock"
+											   Text="0"
+											   FontSize="30"
+											   FontWeight="Bold"
+											   Foreground="#4A1025"
+											   Margin="0,5,0,0"/>
+								</StackPanel>
+							</Border>
+
+							<Border Background="White"
+									CornerRadius="12"
+									Padding="20"
+									Margin="0,10,0,0">
+								<StackPanel>
+									<TextBlock Text="Nieopłacone płatności"
+											   Foreground="#806B72"
+											   FontSize="14"/>
+									<TextBlock x:Name="LiczbaNieoplaconychTextBlock"
+											   Text="0"
+											   FontSize="30"
+											   FontWeight="Bold"
+											   Foreground="#4A1025"
+											   Margin="0,5,0,0"/>
+								</StackPanel>
+							</Border>
+
+                        </UniformGrid>
+
+                        <!-- NAJBLIŻSZE ZAJĘCIA -->
+                        <Border Background="White"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,20">
+
+                            <StackPanel>
+                                <TextBlock Text="Najbliższe zajęcia"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#4A1025"
+                                   Margin="0,0,0,15"/>
+
+								<ItemsControl x:Name="NajblizszeZajeciaItemsControl">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<Border BorderBrush="#F0E5E9"
+													BorderThickness="0,0,0,1"
+													Padding="0,10">
+												<StackPanel>
+													<TextBlock Text="{Binding Grupa}"
+															   FontWeight="Bold"
+															   Foreground="#4A1025"
+															   FontSize="15"/>
+
+													<TextBlock Text="{Binding Szczegoly}"
+															   Foreground="#806B72"
+															   FontSize="13"
+															   Margin="0,4,0,0"/>
+												</StackPanel>
+											</Border>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- SZYBKI DOSTĘP -->
+                        <Border Background="White"
+                        CornerRadius="12"
+                        Padding="20">
+
+                            <StackPanel>
+                                <TextBlock Text="Szybki dostęp"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#4A1025"
+                                   Margin="0,0,0,15"/>
+
+                                <TextBlock Text="Wybierz odpowiednią kategorię z menu po lewej stronie."
+                                   FontSize="14"
+                                   Foreground="#806B72"/>
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+
+            <Grid x:Name="StronaTancerze" Visibility="Collapsed">
+                <Grid Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Lista tancerzy"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="#4A1025"
+                   Margin="0,0,0,20"/>
+
+
+                    <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        Margin="0,0,0,20">
+
+                        <TextBox x:Name="SzukajTextBox"
+                             Width="220"
+                             Height="35"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             Padding="8"
+                             Margin="0,0,10,0"
+                             ToolTip="Wpisz imię lub nazwisko"/>
+
+                        <Button Content="Szukaj"
+                            Width="90"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,15,0"
+                            Click="SzukajTancerzy_Click"/>
+
+                        <Button Content="+ Dodaj tancerza"
+                            Width="140"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+                            Click="DodajTancerza_Click"/>
+
+                        <Button Content="Edytuj"
+                            Width="90"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+                            Click="EdytujTancerza_Click"/>
+
+                        <Button Content="Usuń"
+                            Width="80"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="UsunTancerza_Click"    
+                                />
+                    </StackPanel>
+
+
+                    <DataGrid x:Name="TancerzeDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  RowHeight="40"
+                  FontSize="14">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="60"/>
+
+                            <DataGridTextColumn Header="Imię"
+                                    Binding="{Binding Imie}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Nazwisko"
+                                    Binding="{Binding Nazwisko}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Telefon"
+                                    Binding="{Binding Telefon}"
+                                    Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+
+
+            <Grid x:Name="StronaGrupy" Visibility="Collapsed">
+                <Grid Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Grupy taneczne"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#4A1025"
+                       Margin="0,0,0,20"/>
+
+                    <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        Margin="0,0,0,20">
+
+                        <TextBox x:Name="SzukajGrupyTextBox"
+                             Width="220"
+                             Height="35"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             Padding="8"
+                             Margin="0,0,10,0"
+                             ToolTip="Wpisz nazwę grupy"/>  
+
+                        <Button Content="Szukaj"
+                            Width="90"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,15,0"
+							Click="SzukajGrupy_Click"/>
+
+                        <Button Content="+ Dodaj grupę"
+                            Width="130"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="DodajGrupe_Click"/>
+
+                        <Button Content="Edytuj"
+                            Width="90"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="EdytujGrupe_Click"/>
+
+                        <Button Content="Usuń"
+                            Width="80"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+							Margin="0,0,10,0"
+                            BorderThickness="0"
+							Click="UsunGrupe_Click"/>
+						
+						<Button Content="+ Przypisz tancerza"
+                            Width="160"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+                            Click="PrzypiszTancerza_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GrupyDataGrid"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      RowHeight="40"
+                      FontSize="14">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="60"/>
+
+                            <DataGridTextColumn Header="Nazwa grupy"
+                                    Binding="{Binding Nazwa}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Poziom"
+                                    Binding="{Binding Poziom}"
+                                    Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+
+
+            <Grid x:Name="StronaGrafik" Visibility="Collapsed">
+                <Grid Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Grafik zajęć"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#4A1025"
+                       Margin="0,0,0,20"/>
+
+                    <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        Margin="0,0,0,20">
+
+						<TextBox x:Name="SzukajGrafikTextBox"
+                             Width="200"
+                             Height="35"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,10,0"
+                             ToolTip="Wpisz grupę, dzień lub salę"/>
+
+						<Button Content="Szukaj"
+								Width="80"
+								Height="35"
+								Background="#8A5266"
+								Foreground="White"
+								BorderThickness="0"
+								Margin="0,0,10,0"
+								Click="SzukajGrafik_Click"/>
+						
+                        <Button Content="+ Dodaj zajęcia"
+                            Width="140"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="DodajZajecia_Click"/>
+
+                        <Button Content="Edytuj"
+                            Width="90"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="EdytujZajecia_Click"/>
+
+                        <Button Content="Usuń"
+                            Width="80"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+							Click="UsunZajecia_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GrafikDataGrid"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      RowHeight="40"
+                      FontSize="14">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="50"/>
+
+                            <DataGridTextColumn Header="Grupa"
+                                    Binding="{Binding GrupaTaneczna.Nazwa}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Dzień tygodnia"
+                                    Binding="{Binding DzienTygodnia}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Godzina"
+                                    Binding="{Binding Godzina}"
+                                    Width="100"/>
+
+                            <DataGridTextColumn Header="Sala"
+                                    Binding="{Binding Sala}"
+                                    Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+
+
+            <Grid x:Name="StronaObecnosci" Visibility="Collapsed">
+                <Grid Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Obecności"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#4A1025"
+                       Margin="0,0,0,20"/>
+
+                    <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        Margin="0,0,0,20">
+
+                        <TextBlock Text="Data zajęć:"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+
+                        <DatePicker x:Name="DataObecnosciPicker"
+                            Width="150"
+                            Height="35"
+                            Margin="0,0,20,0"/>
+						<ComboBox x:Name="ZajeciaObecnosciComboBox"
+                              Width="200"
+                              Height="35"
+                              Margin="0,0,20,0"
+                              DisplayMemberPath="Opis"
+								  SelectedValuePath="Id"
+							    SelectionChanged="ZajeciaObecnosciComboBox_SelectionChanged"/>
+
+                        <Button Content="Zapisz obecność"
+                            Width="140"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="ZapiszObecnosc_Click"/>
+
+                        <Button Content="Edytuj"
+                            Width="90"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+							Click="EdytujObecnosc_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ObecnosciDataGrid"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="False"
+                      CanUserAddRows="False"
+                      RowHeight="40"
+                      FontSize="14">
+
+						<DataGrid.Columns>
+							<DataGridTextColumn Header="ID"
+												Binding="{Binding TancerzId}"
+												Width="60"/>
+
+							<DataGridTextColumn Header="Imię"
+												Binding="{Binding Tancerz.Imie}"
+												Width="*"/>
+
+							<DataGridTextColumn Header="Nazwisko"
+												Binding="{Binding Tancerz.Nazwisko}"
+												Width="*"/>
+
+							<DataGridCheckBoxColumn Header="Obecny"
+                                    Binding="{Binding CzyObecny, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="120"/>
+						</DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+
+
+            <Grid x:Name="StronaPlatnosci" Visibility="Collapsed">
+                <Grid Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Płatności"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#4A1025"
+                       Margin="0,0,0,20"/>
+
+                    <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        Margin="0,0,0,20">
+
+                        <TextBox x:Name="SzukajPlatnosciTextBox"
+                             Width="220"
+                             Height="35"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             Padding="8"
+                             Margin="0,0,10,0"
+                             ToolTip="Wpisz imię lub nazwisko tancerza"/>
+
+                        <Button Content="Szukaj"
+                            Width="90"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,15,0"
+							Click="SzukajPlatnosci_Click"/>
+
+                        <Button Content="+ Dodaj płatność"
+                            Width="140"
+                            Height="35"
+                            Background="#4A1025"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="DodajPlatnosc_Click"/>
+
+                        <Button Content="Edytuj"
+                            Width="90"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="0,0,10,0"
+							Click="EdytujPlatnosc_Click"/>
+
+                        <Button Content="Usuń"
+                            Width="80"
+                            Height="35"
+                            Background="#8A5266"
+                            Foreground="White"
+                            BorderThickness="0"
+								Click="UsunPlatnosc_Click"
+						  />
+                    </StackPanel>
+
+                    <DataGrid x:Name="PlatnosciDataGrid"
+                      Grid.Row="2"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      RowHeight="40"
+                      FontSize="14">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"
+                                    Width="50"/>
+
+                            <DataGridTextColumn Header="Imię"
+                                    Binding="{Binding Tancerz.Imie}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Nazwisko"
+                                    Binding="{Binding Tancerz.Nazwisko}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Miesiąc"
+                                    Binding="{Binding Miesiac}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Kwota"
+                                    Binding="{Binding Kwota, StringFormat={}{0:N2} zł}"
+                                    Width="120"/>
+
+                            <DataGridCheckBoxColumn Header="Opłacono"
+                                        Binding="{Binding CzyOplacono}"
+                                        Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+
+
+        </Grid>
     </Grid>
 </Window>
