@@ -8,33 +8,48 @@ Aplikacja będzie umożliwiać przechowywanie informacji o tancerzach i grupach 
 
 ## Główne funkcje
 
-- Zarządzanie tancerzami.
+- Zarządzanie tancerzami - dodawanie, edytowanie, usuwanie i wyszukiwanie.
 - Tworzenie i edytowanie grup tanecznych.
+- Przypisywanie tancerzy do grup.
 - Planowanie grafiku zajęć.
 - Rejestrowanie obecności.
 - Kontrolowanie statusu płatności.
+- Wyświetlanie statystyk na stronie głównej.
 
 ## Technologie
 
 - C#
+- .NET 8
 - WPF (Windows Presentation Foundation)
-- SQLite
+- XAML
 - Entity Framework Core
 - xUnit
+- MySQL
 - Git i GitHub
 
-## Cel projektu
+## Struktura projektu
 
-Projekt realizowany jest w ramach nauki programowania. Jego celem jest rozwijanie umiejętności tworzenia aplikacji desktopowych, programowania obiektowego, pracy z bazą danych oraz testowania oprogramowania.
+- DanceStudioManager – główna aplikacja.
+- DanceStudioManager.Tests – projekt testów jednostkowych.
+- Dokumentacja
 
-## Status projektu
+## Baza danych
 
-Projekt jest na etapie przygotowania dokumentacji i planowania kolejnych etapów realizacji.
+Aplikacja korzysta z relacyjnej bazy danych MySQL. Do komunikacji z bazą danych wykorzystywany jest Entity Framework Core.
+
+## Uruchomienie projektu
+
+1.Sklonuj repozytorium z GitHub.
+2.Otwórz rozwiązanie w Visual Studio.
+3.Skonfiguruj połączenie z bazą danych MySQL.
+4.Przygotuj bazę danych i wymagane tabele.
+5.Uruchom projekt DanceStudioManager.
 
 
-## Organizacja pracy
+## Autor
 
-Projekt jest planowany i realizowany przy użyciu Trello.
+Viktoryia Hrysevich
+Projekt szkolny, edukacyjny - 2026
 
 **Tablica Trello:** [DanceStudio Manager](https://trello.com/b/tcxd3Plt/dancestudio-manager)
 
