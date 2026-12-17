@@ -200,6 +200,7 @@ namespace DanceStudioManager
             if (okno.ShowDialog() == true)
             {
                 WczytajTancerzy();
+                WczytajStatystyki();
             }
         }
         private void DodajGrupe_Click(object sender, RoutedEventArgs e)
@@ -210,6 +211,7 @@ namespace DanceStudioManager
             if (okno.ShowDialog() == true)
             {
                 WczytajGrupy();
+                WczytajStatystyki();
             }
         }
         private void DodajZajecia_Click(object sender, RoutedEventArgs e)
@@ -220,6 +222,7 @@ namespace DanceStudioManager
             if (okno.ShowDialog() == true)
             {
                 WczytajGrafik();
+                WczytajStatystyki();
             }
         }
         
@@ -638,6 +641,7 @@ namespace DanceStudioManager
             if (okno.ShowDialog() == true)
             {
                 WczytajPlatnosci();
+                WczytajStatystyki();
             }
         }
 
@@ -657,6 +661,7 @@ namespace DanceStudioManager
             if (okno.ShowDialog() == true)
             {
                 WczytajPlatnosci();
+                WczytajStatystyki();
             }
         }
 
@@ -696,6 +701,7 @@ namespace DanceStudioManager
 
                 MessageBox.Show("Płatność została usunięta!");
                 WczytajPlatnosci();
+                WczytajStatystyki();
             }
         }
         private void PrzypiszTancerza_Click(object sender, RoutedEventArgs e)
