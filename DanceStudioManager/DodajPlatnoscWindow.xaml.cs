@@ -5,6 +5,7 @@ using System.Windows;
 using DanceStudioManager.Data;
 using DanceStudioManager.Models;
 using Microsoft.EntityFrameworkCore;
+using DanceStudioManager.Services;
 
 namespace DanceStudioManager
 {
@@ -91,33 +92,29 @@ namespace DanceStudioManager
 
             using var db = new AppDbContext(options);
 
+            var service = new PlatnosciService(db);
+
+            int tancerzId = (int)TancerzComboBox.SelectedValue;
+            bool czyOplacono = CzyOplaconoCheckBox.IsChecked == true;
+
+            bool wynik;
+
             if (_platnoscId.HasValue)
             {
-                var platnosc = db.Platnosci.Find(_platnoscId.Value);
-
-                if (platnosc == null)
-                {
-                    MessageBox.Show("Nie znaleziono płatności.");
-                    return;
-                }
-
-                platnosc.TancerzId = (int)TancerzComboBox.SelectedValue;
-                platnosc.Miesiac = miesiac;
-                platnosc.Kwota = kwota;
-                platnosc.CzyOplacono = CzyOplaconoCheckBox.IsChecked == true;
+                wynik = service.EdytujPlatnosc(
+                    _platnoscId.Value, tancerzId, miesiac, kwota, czyOplacono);
             }
             else
             {
-                db.Platnosci.Add(new Platnosc
-                {
-                    TancerzId = (int)TancerzComboBox.SelectedValue,
-                    Miesiac = miesiac,
-                    Kwota = kwota,
-                    CzyOplacono = CzyOplaconoCheckBox.IsChecked == true
-                });
+                wynik = service.DodajPlatnosc(
+                    tancerzId, miesiac, kwota, czyOplacono);
             }
 
-            db.SaveChanges();
+            if (!wynik)
+            {
+                MessageBox.Show("Nie udało się zapisać płatności.");
+                return;
+            }
 
             MessageBox.Show("Płatność została zapisana!");
             DialogResult = true;

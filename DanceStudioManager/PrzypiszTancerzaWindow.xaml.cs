@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using DanceStudioManager.Data;
 using DanceStudioManager.Models;
+using DanceStudioManager.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace DanceStudioManager
@@ -75,25 +76,15 @@ namespace DanceStudioManager
 
             using var db = new AppDbContext(options);
 
-            bool juzPrzypisany = db.ZapisyDoGrup.Any(z =>
-                z.TancerzId == tancerzId &&
-                z.GrupaTanecznaId == grupaId);
+            var service = new PrzypisywanieTancerzyService(db);
 
-            if (juzPrzypisany)
+            bool wynik = service.PrzypiszTancerza(tancerzId, grupaId);
+
+            if (!wynik)
             {
                 MessageBox.Show("Ten tancerz jest ju¿ przypisany do tej grupy.");
                 return;
             }
-
-            var zapis = new ZapisDoGrupy
-            {
-                TancerzId = tancerzId,
-                GrupaTanecznaId = grupaId,
-                DataZapisu = DateTime.Today
-            };
-
-            db.ZapisyDoGrup.Add(zapis);
-            db.SaveChanges();
 
             MessageBox.Show("Tancerz zosta³ przypisany do grupy!");
 

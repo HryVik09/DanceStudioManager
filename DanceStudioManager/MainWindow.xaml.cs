@@ -12,6 +12,7 @@ using DanceStudioManager.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using DanceStudioManager.Models;
+using DanceStudioManager.Services;
 
 namespace DanceStudioManager
 {
@@ -433,8 +434,7 @@ namespace DanceStudioManager
                 return;
             }
 
-            ObecnosciDataGrid.CommitEdit(
-                DataGridEditingUnit.Cell, true);
+            ObecnosciDataGrid.CommitEdit(DataGridEditingUnit.Cell, true);
 
             DateTime data = DataObecnosciPicker.SelectedDate.Value.Date;
             int zajecieId = (int)ZajeciaObecnosciComboBox.SelectedValue;
@@ -443,7 +443,7 @@ namespace DanceStudioManager
             {
                 var options = new DbContextOptionsBuilder<AppDbContext>()
                     .UseMySql(
-                        "Server=127.0.0.1;Port=3306;Database=DanceStudioManager;User=root;Password=Fd3633221#",
+                        "Server=127.0.0.1;Port=3306;Database=DanceStudioManager;User=root;Password=Fd3633221#;",
                         new MySqlServerVersion(new Version(8, 4, 13)))
                     .Options;
 
@@ -453,30 +453,15 @@ namespace DanceStudioManager
                     .Cast<Obecnosc>()
                     .ToList();
 
-                foreach (var osoba in lista)
+                var service = new ObecnosciService(db);
+
+                bool wynik = service.ZapiszObecnosci(lista, zajecieId, data);
+
+                if (!wynik)
                 {
-                    var istniejaca = db.Obecnosci.FirstOrDefault(o =>
-                        o.TancerzId == osoba.TancerzId &&
-                        o.ZajeciaId == zajecieId &&
-                        o.Data == data);
-
-                    if (istniejaca == null)
-                    {
-                        db.Obecnosci.Add(new Obecnosc
-                        {
-                            TancerzId = osoba.TancerzId,
-                            ZajeciaId = zajecieId,
-                            Data = data,
-                            CzyObecny = osoba.CzyObecny
-                        });
-                    }
-                    else
-                    {
-                        istniejaca.CzyObecny = osoba.CzyObecny;
-                    }
+                    MessageBox.Show("Nie udało się zapisać obecności.");
+                    return;
                 }
-
-                db.SaveChanges();
 
                 MessageBox.Show("Obecności zostały zapisane!");
             }
@@ -500,24 +485,23 @@ namespace DanceStudioManager
             {
                 var options = new DbContextOptionsBuilder<AppDbContext>()
                     .UseMySql(
-                        "Server=127.0.0.1;Port=3306;Database=DanceStudioManager;User=root;Password=Fd3633221#",
+                        "Server=127.0.0.1;Port=3306;Database=DanceStudioManager;User=root;Password=Fd3633221#;",
                         new MySqlServerVersion(new Version(8, 4, 13)))
                     .Options;
 
                 using var db = new AppDbContext(options);
 
-                var obecnosc = db.Obecnosci
-                    .FirstOrDefault(o => o.Id == wybranaObecnosc.Id);
+                var service = new ObecnosciService(db);
 
-                if (obecnosc == null)
+                bool wynik = service.EdytujObecnosc(
+                    wybranaObecnosc.Id,
+                    wybranaObecnosc.CzyObecny);
+
+                if (!wynik)
                 {
                     MessageBox.Show("Nie znaleziono obecności.");
                     return;
                 }
-
-                obecnosc.CzyObecny = wybranaObecnosc.CzyObecny;
-
-                db.SaveChanges();
 
                 MessageBox.Show("Obecność została zaktualizowana!");
 
